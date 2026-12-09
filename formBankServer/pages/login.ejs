@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="style.css">
     <title>Ebank Login</title>
 </head>
 
@@ -15,12 +15,13 @@
         <form action="../scripts/login.js" method="post">
 
             <div id="loginInput">
-                <p>ID</p>
+                <label for="formbar_id">ID</label>
                 <input type="number" name="formbar_id" id="formbar_id">
                 <br>
-                <p>PIN</p>
+                <label for="formbar_pin">PIN</label>
                 <input type="number" name="formbar_pin" id="formbar_pin">
             </div>
+            <button type="submit">Log in</button>
         </form>
 
     </div>

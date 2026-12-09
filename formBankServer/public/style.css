@@ -1,6 +1,5 @@
 .loginBox {
-
-background: rgb(255, 255, 255);
+    background: rgb(255, 255, 255);
     padding: 40px;
     border-radius: 10px;
     margin-bottom: 30px;
@@ -10,11 +9,13 @@ background: rgb(255, 255, 255);
 
 body {
     background-color: #072438;
+    display: flex;
+    justify-content: center;
 }
 
 #loginInput {
     display: flex;
     justify-content: center;
     padding: auto;
-    
+    margin-bottom: 10px;
 }

@@ -2,12 +2,12 @@
 
 //Secrets have been moved to secrets_config.cpp
 
-const char* TRANSFER_URL = "https://formbar.yorktechapps.com/api/digipogs/transfer";
+//const char* TRANSFER_URL = "https://formbar.yorktechapps.com/api/digipogs/transfer";
 
 // NEW: user lookup base (append numeric id)
-const char* USER_LOOKUP_BASE = "https://formbar.yorktechapps.com/api/user/";
+//const char* USER_LOOKUP_BASE = "https://formbar.yorktechapps.com/api/user/";
 
-const int DIGIPOGS_PER_POG_WITHDRAW = 110;
+const int DIGIPOGS_PER_POG_WITHDRAW = 115;
 const int DIGIPOGS_PER_POG_DEPOSIT = 90;
 
 const unsigned long DEBOUNCE_MS = 20;

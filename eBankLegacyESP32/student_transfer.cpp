@@ -90,10 +90,12 @@ void handleStudentTransferKey(char k) {
       // 1) Main transfer (student -> student)
       bool okMain = formbarTransferEx(
         (int)stFrom,
+        "user",
         (int)stTo,
+        "user",
         (int)stAmt,
         "Stu -> Stu",
-        (int)stPin,
+        String((int)stPin),
         resp,
         httpc,
         err);
@@ -107,10 +109,12 @@ void handleStudentTransferKey(char k) {
       // 2) Tax transfer (student -> you / kiosk id 28)
       bool okTax = formbarTransferEx(
         (int)stFrom,
+        "user",
         KIOSK_ID,  // your ID (28)
+        "pool",
         (int)tax,
         "Transfer Tax",
-        (int)stPin,
+        String((int)stPin),
         resp,
         httpc,
         err);

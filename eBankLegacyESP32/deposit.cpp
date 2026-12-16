@@ -189,7 +189,7 @@ void handleDepositKey(char k) {
 
       if (!ok) {
         if (httpc == 404) showMsg("ID Not Found", "Try again", 1600);
-        else showMsg("Bad ID/WiFi", "Try again", 1600);
+        else showMsg("Bad ID/WiFi", String(httpc).c_str(), 1600);
         showDepositEnterId();
         clearEntryLine();
         return;
@@ -233,7 +233,9 @@ void handleDepositKey(char k) {
 
     bool ok = formbarTransferEx(
       KIOSK_ID,
+      "pool",
       (int)depToId,
+      "user",
       dp,
       "Pogs -> Digi",
       KIOSK_ACCOUNT_PIN,

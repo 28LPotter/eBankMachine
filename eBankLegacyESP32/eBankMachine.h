@@ -28,7 +28,7 @@ extern const char* API_KEY;
 extern const char* USER_LOOKUP_BASE;
 
 extern const int KIOSK_ID;
-extern const int KIOSK_ACCOUNT_PIN;
+extern const String KIOSK_ACCOUNT_PIN;
 
 extern const int DIGIPOGS_PER_POG_WITHDRAW;
 extern const int DIGIPOGS_PER_POG_DEPOSIT;
@@ -81,7 +81,7 @@ enum FbErr {
 const char* fbErrMsg(FbErr e);
 
 // new enhanced transfer
-bool formbarTransferEx(int from, int to, int amount, const char* reason, int pin,
+bool formbarTransferEx(int from, String fromType, int to, String toType, int amount, const char* reason, String pin,
                        String& outResp, int& outHttp, FbErr& outErr);
 
 extern const int CALIB_READS;

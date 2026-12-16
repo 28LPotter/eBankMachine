@@ -12,7 +12,7 @@ const char* fbErrMsg(FbErr e) {
   }
 }
 
-bool formbarTransferEx(int from, int to, int amount, const char* reason, int pin,
+bool formbarTransferEx(int from, String fromType, int to, String toType, int amount, const char* reason, String pin,
                        String& outResp, int& outHttp, FbErr& outErr) {
   outResp = "";
   outHttp = 0;
@@ -40,8 +40,13 @@ bool formbarTransferEx(int from, int to, int amount, const char* reason, int pin
   https.addHeader("Content-Type", "application/json");
 
   StaticJsonDocument<256> body;
-  body["from"] = from;
-  body["to"] = to;
+
+  body["from"]["id"] = from;
+  body["from"]["type"] = fromType;
+
+  body["to"]["id"] = to;
+  body["to"]["type"] = toType;
+
   body["amount"] = amount;
   body["reason"] = reason;
   body["pin"] = pin;
@@ -83,9 +88,9 @@ bool formbarTransferEx(int from, int to, int amount, const char* reason, int pin
 
 // OPTIONAL: keep old signature so you don't have to update everything at once.
 // This will still work, but you lose the specific reason unless you use Ex().
-bool formbarTransfer(int from, int to, int amount, const char* reason, int pin, String& outResp, int& outHttp) {
+bool formbarTransfer(int from, String fromType, int to, String toType, int amount, const char* reason, String pin, String& outResp, int& outHttp) {
   FbErr err;
-  return formbarTransferEx(from, to, amount, reason, pin, outResp, outHttp, err);
+  return formbarTransferEx(from, fromType, to, toType, amount, reason, pin, outResp, outHttp, err);
 }
 
 bool trySendRefundNow() {
@@ -100,7 +105,9 @@ bool trySendRefundNow() {
 
   bool ok = formbarTransferEx(
     KIOSK_ID,
+    "pool",
     (int)refundToId,
+    "user",
     refundDigipogs,
     "refund",
     KIOSK_ACCOUNT_PIN,

@@ -47,6 +47,7 @@ void handleWithdrawKey(char k) {
 
   */
 
+/*
   // D x3 -> unjam 2s
   if (k == 'D') {
     if (motionState != MS_IDLE) {
@@ -73,6 +74,7 @@ void handleWithdrawKey(char k) {
     }
     return;
   }
+  */
 
   // Cancel / clear
   if (k == '*') {
@@ -122,10 +124,12 @@ void handleWithdrawKey(char k) {
 
       bool ok = formbarTransferEx(
         (int)wzFrom,
+        "user",
         KIOSK_ID,
+        "pool",
         digipogs,
         "Digi -> Pogs",
-        (int)wzPin,
+        String((int)wzPin),
         resp,
         httpc,
         err);

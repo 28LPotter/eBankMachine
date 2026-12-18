@@ -1,0 +1,11 @@
+<%
+    type = typeof type !== 'undefined' ? type : '';
+    link = typeof link !== 'undefined' ? link : 'google.com';
+    text = typeof text !== 'undefined' ? text : 'Undeclared Text';
+    id = typeof id !== 'undefined' ? id : '';
+%>
+<a href="<%= link %>">
+    <button id="<%= id %>" type="<%= type %>">
+        <%= text %>
+    </button>
+</a>

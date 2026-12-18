@@ -1,0 +1,11 @@
+<%- include("components/header.ejs", {title: "Home"}) %>
+
+<body>
+    <div style="display: flex; justify-content: space-evenly;">
+        <%- include("components/userdata_column", data.username) %>
+        <div id="pagecontent">
+            Page Content
+        </div>
+        <%- include("components/navigation_column", data.buttons) %>
+    </div>
+</body>
